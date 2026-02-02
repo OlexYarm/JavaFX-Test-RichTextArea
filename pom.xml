@@ -8,10 +8,10 @@
     
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
+        <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
         <maven.compiler.release>25</maven.compiler.release>
         <javafx-maven-plugin.version>0.0.8</javafx-maven-plugin.version>
-        <javafx.version>25</javafx.version>
+        <javafx.version>27-ea+1</javafx.version>
         <javafx.incubator.version>27-ea+1</javafx.incubator.version>
 
         <imageName>jfxTestRichTextArea</imageName>
@@ -56,9 +56,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven-compiler-plugin.version}</version>
                 <configuration>
-                    <release>${javafx.version}</release>
                     <verbose>true</verbose>
-                    <!--release>${maven.compiler.release}</release-->
+                    <release>${maven.compiler.release}</release>
                     <showDeprecation>true</showDeprecation>
                 </configuration>
             </plugin>
