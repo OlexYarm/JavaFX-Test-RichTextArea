@@ -87,9 +87,6 @@ public class App extends Application {
     private final IntegerProperty intpCaret_CharIndex = new SimpleIntegerProperty(0);
     private final BooleanProperty boopCaret_Leading = new SimpleBooleanProperty(false);
 
-    private final IntegerProperty intpCaret_Null_Paragraph = null;
-    private final BooleanProperty boopCaret_Null_Leading = new SimpleBooleanProperty(false);
-
     @Override
     public void start(Stage stage) {
 
@@ -100,7 +97,6 @@ public class App extends Application {
         gridPane.setHgap(1);
         //gridPane.setGridLinesVisible(true);
 
-        //int intRowIndex = gridPane.getRowCount();
         // -------------------------------------------------------------------------------------
         Label lblOS = new Label("OS:");
         gridPane.add(lblOS, 0, ++intRowIndex);
@@ -165,9 +161,9 @@ public class App extends Application {
         this.textPosCaretPositionProperty.addListener(this.textPosCaretPositionChangeListener);
 
         // -------------------------------------------------------------------------------------
-        createUI(gridPane, "Apply Style:", intpStyle_Start_Paragraph, intpStyle_End_Paragraph,
-                intpStyle_Start_Offset, intpStyle_Start_CharIndex, boopStyle_Start_Leading,
-                intpStyle_End_Offset, intpStyle_End_CharIndex, boopStyle_End_Leading);
+        createUI(gridPane, "Apply Style:",
+                intpStyle_Start_Paragraph, intpStyle_Start_Offset, intpStyle_Start_CharIndex, boopStyle_Start_Leading,
+                intpStyle_End_Paragraph, intpStyle_End_Offset, intpStyle_End_CharIndex, boopStyle_End_Leading);
 
         Button btStyle = new Button("Apply Style");
         btStyle.setOnAction(new EventHandler<ActionEvent>() {
@@ -186,9 +182,9 @@ public class App extends Application {
         gridPane.add(btStyle, 0, ++intRowIndex);
 
         // -------------------------------------------------------------------------------------
-        createUI(gridPane, "Select Text:", intpSelect_Start_Paragraph, intpSelect_End_Paragraph,
-                intpSelect_Start_Offset, intpSelect_Start_CharIndex, boopSelect_Start_Leading,
-                intpSelect_End_Offset, intpSelect_End_CharIndex, boopSelect_End_Leading);
+        createUI(gridPane, "Select Text:",
+                intpSelect_Start_Paragraph, intpSelect_Start_Offset, intpSelect_Start_CharIndex, boopSelect_Start_Leading,
+                intpSelect_End_Paragraph, intpSelect_End_Offset, intpSelect_End_CharIndex, boopSelect_End_Leading);
 
         Button btSelect = new Button("Select Text");
         btSelect.setOnAction(new EventHandler<ActionEvent>() {
@@ -225,9 +221,9 @@ public class App extends Application {
         gridPane.add(btStyleAndSelect, 0, ++intRowIndex, 2, 1);
 
         // -------------------------------------------------------------------------------------
-        createUI(gridPane, "Move Caret:", intpCaret_Paragraph, intpCaret_Null_Paragraph,
-                intpCaret_Offset, intpCaret_CharIndex, boopCaret_Leading,
-                intpCaret_Null_Paragraph, intpCaret_Null_Paragraph, boopCaret_Null_Leading);
+        createUI(gridPane, "Move Caret:",
+                intpCaret_Paragraph, intpCaret_Offset, intpCaret_CharIndex, boopCaret_Leading,
+                null, null, null, null);
 
         Button btCaret = new Button("Move");
         btCaret.setOnAction(new EventHandler<ActionEvent>() {
@@ -275,13 +271,18 @@ public class App extends Application {
                     + " offset=" + intCaretPosOffsetCurrent
                     + " charIndex=" + intCaretPosCharIndexCurrent
                     + " isLeading=" + booCaretPosIsLeadingCurrent);
+            System.out.println("Caret Position: Paragraph=" + intCaretPosParagraphCurrent
+                    + " offset=" + intCaretPosOffsetCurrent
+                    + " charIndex=" + intCaretPosCharIndexCurrent
+                    + " isLeading=" + booCaretPosIsLeadingCurrent);
         }
     }
 
     // -------------------------------------------------------------------------------------
     private void createUI(GridPane gridPane, String strAction,
-            IntegerProperty intpStart_Paragraph, IntegerProperty intpEnd_Paragraph,
+            IntegerProperty intpStart_Paragraph,
             IntegerProperty intpStart_Offset, IntegerProperty intpStart_CharIndex, BooleanProperty boopStart_Leading,
+            IntegerProperty intpEnd_Paragraph,
             IntegerProperty intpEnd_Offset, IntegerProperty intpEnd_CharIndex, BooleanProperty boopEnd_Leading) {
 
         //int intRowIndex = gridPane.getRowCount();
@@ -309,55 +310,70 @@ public class App extends Application {
         HBox hboxTextPos = new HBox();
 
         Label lblParagraph = new Label("paragraph: ");
-        TextField tfParagraph = new TextField("" + intpParagraph.getValue());
-        tfParagraph.setPrefWidth(40.0);
-        tfParagraph.textProperty().addListener(new ChangeListener<String>() {
-            @Override
-            public void changed(ObservableValue<? extends String> observable,
-                    String oldValue, String newValue) {
-                try {
-                    if (newValue != null && !newValue.isEmpty()) {
-                        intpParagraph.set(Integer.parseInt(newValue));
+        TextField tfParagraph;
+        if (intpParagraph == null) {
+            tfParagraph = new TextField("null");
+        } else {
+            tfParagraph = new TextField("" + intpParagraph.getValue());
+            tfParagraph.setPrefWidth(40.0);
+            tfParagraph.textProperty().addListener(new ChangeListener<String>() {
+                @Override
+                public void changed(ObservableValue<? extends String> observable,
+                        String oldValue, String newValue) {
+                    try {
+                        if (newValue != null && !newValue.isEmpty()) {
+                            intpParagraph.set(Integer.parseInt(newValue));
+                        }
+                    } catch (Exception e) {
+                        tfParagraph.setText(oldValue);
                     }
-                } catch (Exception e) {
-                    tfParagraph.setText(oldValue);
                 }
-            }
-        });
+            });
+        }
 
         Label lblOffset = new Label(" offset: ");
-        TextField tfOffset = new TextField("" + intpOffset.getValue());
-        tfOffset.setPrefWidth(40.0);
-        tfOffset.textProperty().addListener(new ChangeListener<String>() {
-            @Override
-            public void changed(ObservableValue<? extends String> observable,
-                    String oldValue, String newValue) {
-                try {
-                    if (newValue != null && !newValue.isEmpty()) {
-                        intpOffset.set(Integer.parseInt(newValue));
+        TextField tfOffset;
+        if (intpOffset == null) {
+            tfOffset = new TextField("null");
+        } else {
+            tfOffset = new TextField("" + intpOffset.getValue());
+            tfOffset.setPrefWidth(40.0);
+            tfOffset.textProperty().addListener(new ChangeListener<String>() {
+                @Override
+                public void changed(ObservableValue<? extends String> observable,
+                        String oldValue, String newValue) {
+                    try {
+                        if (newValue != null && !newValue.isEmpty()) {
+                            intpOffset.set(Integer.parseInt(newValue));
+                        }
+                    } catch (Exception e) {
+                        tfOffset.setText(oldValue);
                     }
-                } catch (Exception e) {
-                    tfOffset.setText(oldValue);
                 }
-            }
-        });
+            });
+        }
 
         Label lblCharIndex = new Label(" charIndex: ");
-        TextField tfCharIndex = new TextField("" + intpCharIndex.getValue());
-        tfCharIndex.setPrefWidth(40.0);
-        tfCharIndex.textProperty().addListener(new ChangeListener<String>() {
-            @Override
-            public void changed(ObservableValue<? extends String> observable,
-                    String oldValue, String newValue) {
-                try {
-                    if (newValue != null && !newValue.isEmpty()) {
-                        intpCharIndex.set(Integer.parseInt(newValue));
+        TextField tfCharIndex;
+        if (intpCharIndex == null) {
+            tfCharIndex = new TextField("null");
+        } else {
+            tfCharIndex = new TextField("" + intpCharIndex.getValue());
+            tfCharIndex.setPrefWidth(40.0);
+            tfCharIndex.textProperty().addListener(new ChangeListener<String>() {
+                @Override
+                public void changed(ObservableValue<? extends String> observable,
+                        String oldValue, String newValue) {
+                    try {
+                        if (newValue != null && !newValue.isEmpty()) {
+                            intpCharIndex.set(Integer.parseInt(newValue));
+                        }
+                    } catch (Exception e) {
+                        tfCharIndex.setText(oldValue);
                     }
-                } catch (Exception e) {
-                    tfCharIndex.setText(oldValue);
                 }
-            }
-        });
+            });
+        }
 
         Label lblLeading = new Label(" Leading: ");
 
@@ -372,34 +388,36 @@ public class App extends Application {
         rdLeadingTrue.setToggleGroup(grpShowRadio);
         rdLeadingFalse.setToggleGroup(grpShowRadio);
 
-        if (boopLeading.getValue()) {
-            rdLeadingTrue.setSelected(true);
-            rdLeadingTrue.setFocusTraversable(true);
-        } else {
-            rdLeadingFalse.setSelected(true);
-            rdLeadingFalse.setFocusTraversable(true);
-        }
+        if (boopLeading != null) {
+            if (boopLeading.getValue()) {
+                rdLeadingTrue.setSelected(true);
+                rdLeadingTrue.setFocusTraversable(true);
+            } else {
+                rdLeadingFalse.setSelected(true);
+                rdLeadingFalse.setFocusTraversable(true);
+            }
 
-        grpShowRadio.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
-            @Override
-            public void changed(ObservableValue<? extends Toggle> ov,
-                    Toggle old_toggle, Toggle new_toggle) {
-                RadioButton rb = (RadioButton) new_toggle;
-                String strID = rb.getId();
-                if (strID == null) {
-                } else {
-                    if (strID.equalsIgnoreCase("T")) {
-                        rdLeadingTrue.setSelected(true);
-                        rdLeadingTrue.setFocusTraversable(true);
-                        boopLeading.set(true);
-                    } else if (strID.equalsIgnoreCase("F")) {
-                        rdLeadingFalse.setSelected(true);
-                        rdLeadingFalse.setFocusTraversable(true);
-                        boopLeading.set(false);
+            grpShowRadio.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
+                @Override
+                public void changed(ObservableValue<? extends Toggle> ov,
+                        Toggle old_toggle, Toggle new_toggle) {
+                    RadioButton rb = (RadioButton) new_toggle;
+                    String strID = rb.getId();
+                    if (strID == null) {
+                    } else {
+                        if (strID.equalsIgnoreCase("T")) {
+                            rdLeadingTrue.setSelected(true);
+                            rdLeadingTrue.setFocusTraversable(true);
+                            boopLeading.set(true);
+                        } else if (strID.equalsIgnoreCase("F")) {
+                            rdLeadingFalse.setSelected(true);
+                            rdLeadingFalse.setFocusTraversable(true);
+                            boopLeading.set(false);
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
 
         hboxTextPos.getChildren().addAll(lblParagraph, tfParagraph, lblOffset, tfOffset, lblCharIndex, tfCharIndex,
                 lblLeading, lblLeading_True, rdLeadingTrue, lblLeading_False, rdLeadingFalse);

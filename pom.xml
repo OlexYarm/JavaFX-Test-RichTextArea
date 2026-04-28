@@ -9,10 +9,10 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
-        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.release>26</maven.compiler.release>
         <javafx-maven-plugin.version>0.0.8</javafx-maven-plugin.version>
-        <javafx.version>27-ea+1</javafx.version>
-        <javafx.incubator.version>27-ea+1</javafx.incubator.version>
+        <javafx.version>27-ea+9</javafx.version>
+        <javafx.incubator.version>27-ea+9</javafx.incubator.version>
 
         <imageName>jfxTestRichTextArea</imageName>
         <mainClass>com.olexyarm.test.richtextarea.App</mainClass>
